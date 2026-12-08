@@ -1,0 +1,16 @@
+[theme]
+primaryColor = "#0070AD"  # INPI corporate blue (dissertation Section 5.4)
+backgroundColor = "#F6F8FC"
+secondaryBackgroundColor = "#F8FAFC"
+textColor = "#1E293B"
+font = "sans serif"
+
+[server]
+# Listen on this machine only. Setting the address also stops Streamlit from looking up the
+# public IP (checkip.amazonaws.com) at startup to print an "External URL".
+address = "localhost"
+headless = true
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

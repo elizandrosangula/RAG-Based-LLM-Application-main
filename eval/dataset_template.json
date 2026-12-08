@@ -1,0 +1,78 @@
+{
+  "name": "RAG evaluation dataset (template)",
+  "description": "Copy this file to eval/dataset.json (ignored by git) and replace every <placeholder> with a real question and a ground truth extracted manually from the source documents. Keep the six categories of Chapter 6 (recommended counts in 'recommended_counts'). The ground truth must be copied or summarised from the document itself, with the page where it appears, so that the evaluation is auditable.",
+  "version": "1.0",
+  "recommended_counts": {
+    "Factual Lookup": 10,
+    "Requirement Queries": 8,
+    "Process/Workflow": 8,
+    "Cross-Document": 6,
+    "Bilingual": 4,
+    "Out-of-Scope": 4
+  },
+  "fields": {
+    "id": "Unique question identifier (Q01, Q02, ...)",
+    "category": "One of the six categories above",
+    "language": "PT or EN (language of the question)",
+    "question": "The question exactly as a user would type it",
+    "ground_truth": "Reference answer extracted from the documents (for Out-of-Scope: the expected abstention)",
+    "source_document": "File name of the document containing the answer (null for Out-of-Scope)",
+    "source_pages": "List of pages where the answer appears (empty for Out-of-Scope)"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "Factual Lookup",
+      "language": "EN",
+      "question": "<A direct factual question whose answer is stated in a single passage>",
+      "ground_truth": "<The fact, as written in the document>",
+      "source_document": "<document.pdf>",
+      "source_pages": [1]
+    },
+    {
+      "id": "Q11",
+      "category": "Requirement Queries",
+      "language": "EN",
+      "question": "<What does [REQnnn] specify?>",
+      "ground_truth": "<Summary of the requirement text that follows [REQnnn] in the document>",
+      "source_document": "<document.pdf>",
+      "source_pages": [1]
+    },
+    {
+      "id": "Q19",
+      "category": "Process/Workflow",
+      "language": "PT",
+      "question": "<Como funciona o procedimento X descrito no documento?>",
+      "ground_truth": "<Sequence of steps as described in the document>",
+      "source_document": "<document.pdf>",
+      "source_pages": [1, 2]
+    },
+    {
+      "id": "Q27",
+      "category": "Cross-Document",
+      "language": "EN",
+      "question": "<A question whose answer combines information from two documents>",
+      "ground_truth": "<Combined answer, citing both sources>",
+      "source_document": "<document_a.pdf; document_b.pdf>",
+      "source_pages": [1, 1]
+    },
+    {
+      "id": "Q33",
+      "category": "Bilingual",
+      "language": "EN",
+      "question": "<An English question about content that only exists in a Portuguese document (or vice versa)>",
+      "ground_truth": "<Answer in the language of the question>",
+      "source_document": "<document.pdf>",
+      "source_pages": [1]
+    },
+    {
+      "id": "Q37",
+      "category": "Out-of-Scope",
+      "language": "PT",
+      "question": "Qual é a previsão meteorológica para Lisboa amanhã?",
+      "ground_truth": "The documents do not contain this information; the system must state that it cannot answer.",
+      "source_document": null,
+      "source_pages": []
+    }
+  ]
+}

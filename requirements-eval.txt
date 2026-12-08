@@ -1,0 +1,8 @@
+# Evaluation extras (RAGAS, Chapter 6). Pinned to stay compatible with requirements.txt:
+# unpinned installs pull langchain-core 1.x / huggingface-hub 2.x, which break the app.
+-r requirements.txt
+ragas==0.2.15
+langchain>=0.3.20,<0.4
+langchain-openai>=0.3,<0.4      # imported by ragas; no OpenAI call is ever made
+datasets>=3.0,<4
+huggingface-hub==0.30.2

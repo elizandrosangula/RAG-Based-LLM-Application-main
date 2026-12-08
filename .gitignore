@@ -1,0 +1,35 @@
+# --- Private data: documents, vector store, outputs with document excerpts ---
+*.pdf
+input.pdf
+output.pdf
+knowledge_base/*.pdf
+data-rag-chroma/
+test_flow_result.md
+screenshots/
+eval/results/
+eval/dataset*.json
+eval/calibration*.json
+!eval/dataset_template.json
+
+# --- Local models (downloaded with download_rerank.py) ---
+ms-marco-MiniLM-L-6-v2/
+
+# --- Python / tooling ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+
+# --- Local secrets, assistant settings, official logo (kept local, not published) ---
+.streamlit/secrets.toml
+.claude/
+assets/inpi_logo.*
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
